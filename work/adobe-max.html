@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adobe MAX | BUCK</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="page-window">
+  <div class="fullscreen-menu" id="fullscreenMenu">
+    <button class="menu-close" onclick="toggleMenu()" aria-label="Close menu">&times;</button>
+    <nav class="menu-nav">
+      <a href="../work.html">WORK</a>
+      <a href="../about.html">ABOUT</a>
+      <a href="../contact.html">CONTACT</a>
+      <a href="../careers.html">CAREERS</a>
+      <a href="#">GAMES</a>
+      <a href="#">GOODS</a>
+    </nav>
+  </div>
+  <main class="project-page">
+    <div class="project-hero-info">
+      <div class="project-title-block">
+        <h1>Adobe MAX</h1>
+        <span class="project-year">2024</span>
+      </div>
+      <div class="project-description">
+        <p>Creativity unleashed at Adobe&#x27;s flagship conference.</p>
+      </div>
+    </div>
+    <div class="project-hero-image" style="background:#FF0000">
+      <div class="project-hero-label" style="color:#FFFFFF">Adobe MAX</div>
+    </div>
+    <div class="project-body">
+      <div class="project-text-block">
+        <p>This project showcases BUCK's creative approach to design and storytelling. Working closely with the client, our team developed a unique visual language that brings the brand to life across multiple touchpoints.</p>
+      </div>
+      <div class="project-image-grid">
+        <div class="project-img" style="background:#FF0000;opacity:0.8"></div>
+        <div class="project-img" style="background:#FF0000;opacity:0.6"></div>
+        <div class="project-img" style="background:#FF0000;opacity:0.9"></div>
+        <div class="project-img" style="background:#FF0000;opacity:0.7"></div>
+      </div>
+      <div class="project-credits">
+        <h3>Credits</h3>
+        <div class="credits-grid">
+          <div><strong>Client</strong><br>Adobe MAX</div>
+          <div><strong>Agency</strong><br>BUCK</div>
+          <div><strong>Year</strong><br>2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-nav">
+      <a href="samsung-galaxy.html" class="project-nav-link prev">
+        <span class="project-nav-label">&larr; Previous</span>
+        <span class="project-nav-title">Samsung Galaxy Unpacked</span>
+      </a>
+      <a href="amazon-alexa.html" class="project-nav-link next">
+        <span class="project-nav-label">Next &rarr;</span>
+        <span class="project-nav-title">Amazon Alexa+</span>
+      </a>
+    </div>
+  </main>
+      <script>
+    // Live clocks
+    function updateClocks() {
+      const zones = {
+        'time-la': 'America/Los_Angeles',
+        'time-ny': 'America/New_York',
+        'time-syd': 'Australia/Sydney',
+        'time-ams': 'Europe/Amsterdam',
+        'time-ldn': 'Europe/London',
+      };
+      const now = new Date();
+      for (const [id, tz] of Object.entries(zones)) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = now.toLocaleTimeString('en-US', {
+            timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true
+          });
+        }
+      }
+    }
+    updateClocks();
+    setInterval(updateClocks, 60000);
+
+    // Fullscreen menu toggle
+    function toggleMenu() {
+      const menu = document.getElementById('fullscreenMenu');
+      menu.classList.toggle('open');
+      document.body.classList.toggle('menu-open');
+    }
+  </script>
+</body>
+</html>
